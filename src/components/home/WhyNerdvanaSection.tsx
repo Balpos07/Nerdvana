@@ -2,12 +2,12 @@
 
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { ShieldCheck, Zap, Layers, Scale, Compass } from "lucide-react";
+import { ShieldCheck, Zap, Layers, Scale, Compass, Timer } from "lucide-react";
 import { whyNerdvana } from "@/lib/cms/data";
 import { CardReveal, MaskReveal, Magnetic } from "@/components/ui/MotionEffects";
 
 export default function WhyNerdvanaSection() {
-  const icons = [Layers, Zap, Compass, ShieldCheck, Scale];
+  const icons = [Layers, Zap, Compass, ShieldCheck, Scale, Timer];
   const [activePillar, setActivePillar] = useState(0);
 
   return (
@@ -33,7 +33,7 @@ export default function WhyNerdvanaSection() {
           </div>
         </div>
 
-        {/* 5 Pillars Grid */}
+        {/* 6 Pillars Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-8">
           {whyNerdvana.map((pillar, idx) => {
             const Icon = icons[idx % icons.length];

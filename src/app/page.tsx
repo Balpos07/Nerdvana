@@ -57,7 +57,7 @@ export default function HomePage() {
       {/* 6. Curious?: Problem-led diagnosis */}
       <CuriousSection />
 
-      {/* 7. Why Nerdvana: The 5 strategic pillars */}
+      {/* 7. Why Nerdvana: The 6 strategic pillars */}
       <WhyNerdvanaSection />
 
       {/* 8. Our Process: 6-step lifecycle */}
