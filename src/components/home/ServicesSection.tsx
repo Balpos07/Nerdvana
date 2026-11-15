@@ -170,7 +170,7 @@ export default function ServicesSection() {
                             href={`/contacts?service=${encodeURIComponent(service.title)}`}
                             className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[var(--accent)] hover:underline"
                           >
-                            <span>Request brief for {service.title}</span>
+                            <span>Book a Consultation for {service.title}</span>
                             <ArrowUpRight className="w-3.5 h-3.5" />
                           </Link>
                         </div>
