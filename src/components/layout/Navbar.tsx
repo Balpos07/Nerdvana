@@ -75,7 +75,7 @@ export default function Navbar() {
             aria-label={siteSettings.agencyName}
           >
             <Image
-              src="/assest/nerdvana-logo-black.svg"
+              src="/assest/Nerdvana%20logo.svg"
               alt=""
               width={400}
               height={360}

@@ -27,11 +27,11 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       {
-        url: "/assest/nerdvana-logo-black.svg",
-        type: "image/jpeg",
+        url: "/assest/Nerdvana%20logo.svg",
+        type: "image/svg+xml",
       },
     ],
-    apple: "/assest/nerdvana-logo-black.svg",
+    apple: "/assest/Nerdvana%20logo.svg",
   },
   title: {
     default: `${siteSettings.agencyName} — ${siteSettings.tagline}`,
