@@ -162,7 +162,7 @@ export default function AboutPage() {
           </div>
 
           <p className="mt-8 text-sm md:text-base text-[var(--muted)]">
-            Leadership profiles, bios, and team details will be added once approved by the client and internal leadership team.
+            Leadership profiles, bios, and team details will be added once approved by the internal leadership team.
           </p>
         </div>
       </div>
