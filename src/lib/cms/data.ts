@@ -167,6 +167,23 @@ export const serviceDivisions: ServiceDivision[] = [
           "Step-by-Step Incident Response Playbook",
         ],
       },
+      {
+        title: "Enterprise Systems & Analytics",
+        description:
+          "We connect your CRM, ERP, and payment systems—and build real-time reconciliation and executive dashboards—so leadership gets full operational control and live visibility.",
+        capabilities: [
+          "CRM & ERP Implementation and Customization (HubSpot, Salesforce, Zoho)",
+          "Automated Financial & Payment Reconciliation Dashboards",
+          "Executive Business Intelligence & Live Reporting (Power BI, Looker, Metabase)",
+          "Cross-Platform Workflow & Billing Integrations (n8n, Make, Custom APIs)",
+        ],
+        deliverables: [
+          "Integrated CRM & Business Operations System",
+          "Automated Reconciliation & Executive KPI Dashboards",
+          "Team Onboarding & Admin Training Playbook",
+        ],
+        ctaText: "CONSULT ON ENTERPRISE SYSTEMS",
+      },
     ],
   },
   {
@@ -180,82 +197,99 @@ export const serviceDivisions: ServiceDivision[] = [
       {
         title: "Branding",
         description:
-          "Brand strategy, identity, visual identity, guidelines, logo systems and creative direction.",
+          "We craft distinctive brand identities, messaging, and visual guidelines that help your business stand out and earn instant trust.",
         capabilities: [
-          "Core Positioning & Brand Narrative",
-          "Dynamic Logo Systems & Typography",
-          "Color Architecture & Brand Voice Playbooks",
-          "Packaging & Spatial Touchpoints",
+          "Brand Positioning & Core Messaging",
+          "Logo Systems & Custom Typography",
+          "Color Palettes & Brand Voice Guidelines",
+          "Packaging & Print Design",
         ],
         deliverables: [
-          "Comprehensive Digital Brand Bible",
-          "Vector & Kinetic Master Asset Pack",
-          "Commercial Typography Licenses",
+          "Comprehensive Digital Brand Guidelines",
+          "Master Logo & Vector Asset Pack",
+          "Brand Voice & Messaging Playbook",
         ],
       },
       {
         title: "UI/UX Design",
         description:
-          "UX research, user flows, wireframes, interface design, design systems and product design.",
+          "We design intuitive, user-friendly websites and digital products that delight customers and turn visitors into loyal users.",
         capabilities: [
-          "User Research & Quantitative Testing",
-          "Interactive Wireframes & Prototypes",
-          "Design Systems & Token Architecture (Figma)",
-          "Accessible WCAG 2.1 AA Compliant Interfaces",
+          "User Research & Usability Testing",
+          "Interactive Wireframes & Clickable Prototypes",
+          "Scalable UI Design Systems (Figma)",
+          "Accessible, Mobile-First Interface Design",
         ],
         deliverables: [
-          "Production Figma Component Library",
-          "Validated User Journey Blueprints",
-          "Motion & Micro-Interaction Guidelines",
+          "Complete Figma Design System & Component Library",
+          "Validated User Flows & Interactive Prototypes",
+          "Developer-Ready Handoff & Interaction Specs",
         ],
       },
       {
         title: "Web Design & Development",
         description:
-          "Corporate sites, startup sites, landing pages, e-commerce, web apps and conversion-focused websites.",
+          "We build fast, visually striking corporate websites, landing pages, and e-commerce stores engineered to convert visitors into customers.",
         capabilities: [
-          "Bespoke High-Conversion Web Flagships",
-          "Headless E-Commerce (Shopify Plus / Next.js)",
-          "Motion-Led Editorial Experiences (Lenis/GSAP)",
-          "Sub-Second Page Load Optimization",
+          "High-Conversion Corporate & Startup Websites",
+          "Custom E-Commerce Stores",
+          "Interactive Animations & Smooth Scrolling Experiences",
+          "Ultra-Fast Page Speed & Mobile Optimization",
         ],
         deliverables: [
-          "Production Next.js 16 Web Flagship",
-          "Headless CMS Integration",
-          "Lighthouse 95+ Core Web Vitals Guarantee",
+          "Live, Custom-Built Website",
+          "Easy-to-Use Content Management System (CMS)",
+          "Speed, SEO & Performance Optimization Setup",
         ],
       },
       {
         title: "Creative Production",
         description:
-          "Motion graphics, digital assets, campaign creatives, marketing visuals, presentations and content design.",
+          "We produce scroll-stopping 3D visuals, motion graphics, campaign videos, and investor pitch decks that bring your brand story to life.",
         capabilities: [
-          "3D Product Visualizations & Shaders",
-          "High-Impact Motion Graphics & Video",
-          "Investor Pitch Decks & Keynotes",
-          "Omnichannel Social Visual Asset Systems",
+          "3D Product Visualizations & Renders",
+          "High-Impact Motion Graphics & Brand Videos",
+          "Investor Pitch Decks & Keynote Presentations",
+          "Social Media & Campaign Visual Kits",
         ],
         deliverables: [
-          "4K Master Motion Deliverables",
-          "Custom 3D Asset Renders",
-          "Executive Pitch Presentation Suite",
+          "4K Master Video & Motion Assets",
+          "Custom 3D Product & Brand Renders",
+          "Editable Investor & Sales Pitch Deck",
         ],
       },
       {
         title: "Marketing & Growth",
         description:
-          "Strategy, campaigns, paid advertising, social media, email, SEO, content, copywriting, lead generation, funnels, CRO and performance marketing.",
+          "We plan and run data-driven marketing campaigns across paid ads, search, social, and email to bring in qualified leads and grow revenue.",
         capabilities: [
-          "Full-Funnel Paid Acquisition (Meta, Google, LinkedIn)",
-          "Technical SEO & Content Strategy",
+          "Paid Advertising Campaigns (Meta, Google, X, YouTube, LinkedIn)",
+          "Search Engine Optimization (SEO) & Content Strategy",
           "Conversion Rate Optimization (CRO) & A/B Testing",
-          "Automated Email Retention & Lifecycle Flows",
+          "Automated Email Marketing & Customer Retention",
         ],
         deliverables: [
-          "Omnichannel Growth Roadmap",
-          "Custom Paid Ad Creative Suite",
-          "Real-Time Attribution Analytics Dashboard",
+          "Multi-Channel Growth & Campaign Roadmap",
+          "High-Converting Ad Creatives & Landing Copy",
+          "Live Marketing ROI & Attribution Dashboard",
         ],
+      },
+      {
+        title: "Content & Social Strategy",
+        description:
+          "We build your brand's voice and manage your social presence—turning everyday audiences into an engaged community and loyal customers.",
+        capabilities: [
+          "Social Media Strategy & Channel Management",
+          "Brand Copywriting, Articles & Thought Leadership",
+          "Short-Form Video Scripting & Content Calendars",
+          "Influencer Partnerships & Community Building",
+        ],
+        deliverables: [
+          "Monthly Content Calendar & Editorial Strategy",
+          "Ready-to-Publish Copy & Social Media Kits",
+          "Audience Growth & Engagement Performance Report",
+        ],
+        ctaText: "CONSULT ON CONTENT & SOCIAL",
       },
     ],
   },
@@ -579,7 +613,7 @@ export const faqCategories: FAQCategoryItem[] = [
     category: "Services",
     question: "What technology and branding services do we provide?",
     answer:
-      "Under Nerdvana Technologies, we engineer Cloud & Infrastructure, DevOps & Platform Engineering, Software Engineering, AI & Automation, and Reliability & Security. Under Figures by Nerdvana, we deliver Branding, UI/UX Design, Web Design & Development, Creative Production, and Marketing & Growth.",
+      "Under Nerdvana Technologies, we engineer Cloud & Infrastructure, DevOps & Platform Engineering, Software Engineering, AI & Automation, Reliability & Security, and Enterprise Systems & Analytics. Under Figures by Nerdvana, we deliver Branding, UI/UX Design, Web Design & Development, Creative Production, Marketing & Growth, and Content & Social Strategy.",
   },
   {
     category: "Services",

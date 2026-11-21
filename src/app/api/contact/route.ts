@@ -5,13 +5,11 @@ const MAX_BODY_BYTES = 16_384;
 const SERVICE_OPTIONS = [
   "Nerdvana Technologies",
   "Figures by Nerdvana",
-  "Technology",
-  "Branding",
-  "UI/UX",
-  "Web",
-  "AI",
-  "Marketing",
-  "SEO",
+  "Cloud, DevOps & Security",
+  "Software & Web Engineering",
+  "AI, Automations, Data & Enterprise Systems",
+  "Branding & UI/UX Design",
+  "Marketing, Content & Growth",
   "Other",
   "Not sure",
 ];
@@ -53,6 +51,13 @@ function isOneOf(value: string | null, options: string[]): value is string {
   return value !== null && options.includes(value);
 }
 
+function isValidBudget(value: string | null): value is string {
+  return (
+    value !== null &&
+    (isOneOf(value, BUDGET_OPTIONS) || /^\$\d{1,12}(?:\.\d{1,2})?$/.test(value))
+  );
+}
+
 function parseSubmission(body: unknown): ContactSubmission | null {
   if (!isRecord(body)) return null;
 
@@ -71,7 +76,7 @@ function parseSubmission(body: unknown): ContactSubmission | null {
     !company ||
     !country ||
     !description ||
-    !isOneOf(budget, BUDGET_OPTIONS) ||
+    !isValidBudget(budget) ||
     !isOneOf(timeframe, TIMEFRAME_OPTIONS) ||
     !Array.isArray(body.services) ||
     body.services.length === 0 ||

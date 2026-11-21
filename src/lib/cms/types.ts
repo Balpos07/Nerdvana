@@ -37,6 +37,7 @@ export interface ServiceDivision {
     description: string;
     capabilities: string[];
     deliverables: string[];
+    ctaText?: string;
   }[];
 }
 

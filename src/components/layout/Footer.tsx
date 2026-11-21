@@ -112,7 +112,7 @@ export default function Footer() {
                   Nerdvana Technologies
                 </h4>
                 <p className="text-xs text-[var(--muted)] leading-relaxed mb-2">
-                  Cloud & Infrastructure • DevOps • Software Engineering • AI & Automation • SRE Security.
+                  Cloud & Infrastructure • DevOps • Software Engineering • AI & Automation • SRE Security • Enterprise Systems.
                 </p>
                 <Link href="/services#technologies" className="text-[11px] font-mono text-[var(--accent)] hover:underline inline-flex items-center gap-1">
                   <span>Explore Technology</span>
@@ -126,7 +126,7 @@ export default function Footer() {
                   Figures by Nerdvana
                 </h4>
                 <p className="text-xs text-[var(--muted)] leading-relaxed mb-2">
-                  Branding • UI/UX • Web Design & Dev • Creative Production • Marketing & Growth.
+                  Branding • UI/UX • Web Design & Dev • Creative Production • Marketing & Growth • Content & Social.
                 </p>
                 <Link href="/services#figures" className="text-[11px] font-mono text-[var(--accent)] hover:underline inline-flex items-center gap-1">
                   <span>Explore Creative</span>

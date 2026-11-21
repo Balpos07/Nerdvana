@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
+import { Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
@@ -9,12 +9,6 @@ import Preloader from "@/components/ui/Preloader";
 import CookieConsent from "@/components/ui/CookieConsent";
 import OfficeClock from "@/components/ui/OfficeClock";
 import { siteSettings } from "@/lib/cms/data";
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
@@ -99,13 +93,13 @@ export default function RootLayout({
         "@type": "Organization",
         name: "Nerdvana Technologies",
         description:
-          "Cloud, DevOps, Software Engineering, AI & Automation, Reliability & Security",
+          "Cloud, DevOps, Software Engineering, AI & Automation, Reliability & Security, Enterprise Systems & Analytics",
       },
       {
         "@type": "Organization",
         name: "Figures by Nerdvana",
         description:
-          "Branding, UI/UX, Web Design & Development, Creative Production, Marketing & Growth",
+          "Branding, UI/UX, Web Design & Development, Creative Production, Marketing & Growth, Content & Social Strategy",
       },
     ],
     address: siteSettings.offices.map((office) => ({
@@ -120,7 +114,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${spaceGrotesk.variable} antialiased`}
+      className={`${spaceGrotesk.variable} antialiased`}
     >
       <head>
         <script

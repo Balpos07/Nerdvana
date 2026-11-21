@@ -1,13 +1,13 @@
 import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight, Cpu, Sparkles, Check, ArrowRight } from "lucide-react";
-import { serviceDivisions, siteSettings } from "@/lib/cms/data";
+import { ArrowUpRight, Check } from "lucide-react";
+import { serviceDivisions } from "@/lib/cms/data";
 
 export const metadata: Metadata = {
   title: "Our Services — Nerdvana Technologies & Figures by Nerdvana",
   description:
-    "Explore our full suite of technology and creative services spanning Cloud & Infrastructure, DevOps, Software Engineering, AI & Automation, Branding, UI/UX, and Growth Marketing.",
+    "Explore our full suite of technology and creative services spanning Cloud & Infrastructure, DevOps, Software Engineering, AI & Automation, Enterprise Systems & Analytics, Branding, UI/UX, Growth Marketing, and Content & Social Strategy.",
 };
 
 export default function ServicesPage() {
@@ -104,7 +104,7 @@ export default function ServicesPage() {
                     href={`/contacts?service=${encodeURIComponent(svc.title)}`}
                     className="inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase text-[var(--accent)] hover:underline"
                   >
-                    <span>Consult on {svc.title}</span>
+                    <span>{svc.ctaText ?? `Consult on ${svc.title}`}</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
                   </Link>
                 </div>

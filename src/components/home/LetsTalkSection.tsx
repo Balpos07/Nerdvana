@@ -19,6 +19,7 @@ interface ContactFormData {
   services: string[];
   description: string;
   budget: string;
+  customBudget: string;
   timeline: string;
   honeypot: string;
 }
@@ -27,13 +28,11 @@ export default function LetsTalkSection() {
   const serviceOptions = [
     "Nerdvana Technologies",
     "Figures by Nerdvana",
-    "Technology",
-    "Branding",
-    "UI/UX",
-    "Web",
-    "AI",
-    "Marketing",
-    "SEO",
+    "Cloud, DevOps & Security",
+    "Software & Web Engineering",
+    "AI, Automations, Data & Enterprise Systems",
+    "Branding & UI/UX Design",
+    "Marketing, Content & Growth",
     "Other",
     "Not sure",
   ];
@@ -60,6 +59,7 @@ export default function LetsTalkSection() {
     services: ["Nerdvana Technologies"],
     description: "",
     budget: "$10,000 to $25,000",
+    customBudget: "",
     timeline: "Immediately / ASAP",
     honeypot: "",
   });
@@ -121,7 +121,9 @@ export default function LetsTalkSection() {
           country: formData.country,
           services: formData.services,
           description: formData.description,
-          budget: formData.budget,
+          budget: formData.customBudget.trim()
+            ? `$${Number(formData.customBudget).toFixed(2).replace(/\.00$/, "")}`
+            : formData.budget,
           timeframe: formData.timeline,
           honeypot: formData.honeypot,
         }),
@@ -163,6 +165,7 @@ export default function LetsTalkSection() {
       services: ["Nerdvana Technologies"],
       description: "",
       budget: "$10,000 to $25,000",
+      customBudget: "",
       timeline: "Immediately / ASAP",
       honeypot: "",
     });
@@ -395,7 +398,11 @@ export default function LetsTalkSection() {
                     <select
                       value={formData.budget}
                       onChange={(e) =>
-                        setFormData({ ...formData, budget: e.target.value })
+                        setFormData({
+                          ...formData,
+                          budget: e.target.value,
+                          customBudget: "",
+                        })
                       }
                       className="motion-field w-full bg-[var(--surface)] border border-[var(--line)] focus:border-[var(--accent)] px-4 py-3 text-sm text-[var(--fg)] rounded-xs focus:outline-none cursor-pointer"
                     >
@@ -409,6 +416,38 @@ export default function LetsTalkSection() {
                         </option>
                       ))}
                     </select>
+                    <label className="section-label block mt-4 mb-2">
+                      OR ENTER A CUSTOM BUDGET (USD)
+                    </label>
+                    <div className="relative">
+                      <span className="absolute left-4 top-1/2 -translate-y-1/2 text-sm text-[var(--muted)]">
+                        $
+                      </span>
+                      <input
+                        type="number"
+                        min="0"
+                        max="999999999999"
+                        step="100"
+                        inputMode="decimal"
+                        placeholder="25000"
+                        value={formData.customBudget}
+                        onChange={(e) =>
+                          setFormData({
+                            ...formData,
+                            customBudget: e.target.value,
+                          })
+                        }
+                        className="motion-field w-full bg-[var(--surface)] border border-[var(--line)] focus:border-[var(--accent)] pl-8 pr-4 py-3 text-sm text-[var(--fg)] rounded-xs focus:outline-none"
+                      />
+                    </div>
+                    {formData.customBudget && (
+                      <p className="text-xs font-mono mt-2 text-[var(--muted)]">
+                        AMOUNT: $
+                        {Number(formData.customBudget).toLocaleString("en-US", {
+                          maximumFractionDigits: 2,
+                        })}
+                      </p>
+                    )}
                   </div>
 
                   <div>
