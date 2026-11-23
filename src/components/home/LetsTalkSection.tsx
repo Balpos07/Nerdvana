@@ -24,6 +24,8 @@ interface ContactFormData {
   honeypot: string;
 }
 
+const CUSTOM_BUDGET_OPTION = "Custom budget";
+
 export default function LetsTalkSection() {
   const serviceOptions = [
     "Nerdvana Technologies",
@@ -42,6 +44,7 @@ export default function LetsTalkSection() {
     "$10,000 to $25,000",
     "$25,000 to $50,000",
     "$50,000+",
+    CUSTOM_BUDGET_OPTION,
   ];
 
   const timelineOptions = [
@@ -98,6 +101,14 @@ export default function LetsTalkSection() {
       errs.description = "Project description is required";
     if (formData.services.length === 0)
       errs.services = "Select at least one service option";
+    if (formData.budget === CUSTOM_BUDGET_OPTION) {
+      const customBudget = Number(formData.customBudget);
+      if (!formData.customBudget.trim()) {
+        errs.customBudget = "Enter a custom budget";
+      } else if (!Number.isFinite(customBudget) || customBudget < 0) {
+        errs.customBudget = "Enter a valid budget";
+      }
+    }
 
     setErrors(errs);
     return Object.keys(errs).length === 0;
@@ -121,7 +132,7 @@ export default function LetsTalkSection() {
           country: formData.country,
           services: formData.services,
           description: formData.description,
-          budget: formData.customBudget.trim()
+          budget: formData.budget === CUSTOM_BUDGET_OPTION
             ? `$${Number(formData.customBudget).toFixed(2).replace(/\.00$/, "")}`
             : formData.budget,
           timeframe: formData.timeline,
@@ -393,7 +404,7 @@ export default function LetsTalkSection() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   <div>
                     <label className="section-label block mb-2">
-                      BUDGET RANGE
+                      BUDGET (USD) or ENTER CUSTOM BUDGET *
                     </label>
                     <select
                       value={formData.budget}
@@ -401,7 +412,10 @@ export default function LetsTalkSection() {
                         setFormData({
                           ...formData,
                           budget: e.target.value,
-                          customBudget: "",
+                          customBudget:
+                            e.target.value === CUSTOM_BUDGET_OPTION
+                              ? formData.customBudget
+                              : "",
                         })
                       }
                       className="motion-field w-full bg-[var(--surface)] border border-[var(--line)] focus:border-[var(--accent)] px-4 py-3 text-sm text-[var(--fg)] rounded-xs focus:outline-none cursor-pointer"
@@ -416,37 +430,52 @@ export default function LetsTalkSection() {
                         </option>
                       ))}
                     </select>
-                    <label className="section-label block mt-4 mb-2">
-                      OR ENTER A CUSTOM BUDGET (USD)
-                    </label>
-                    <div className="relative">
-                      <span className="absolute left-4 top-1/2 -translate-y-1/2 text-sm text-[var(--muted)]">
-                        $
-                      </span>
-                      <input
-                        type="number"
-                        min="0"
-                        max="999999999999"
-                        step="100"
-                        inputMode="decimal"
-                        placeholder="25000"
-                        value={formData.customBudget}
-                        onChange={(e) =>
-                          setFormData({
-                            ...formData,
-                            customBudget: e.target.value,
-                          })
-                        }
-                        className="motion-field w-full bg-[var(--surface)] border border-[var(--line)] focus:border-[var(--accent)] pl-8 pr-4 py-3 text-sm text-[var(--fg)] rounded-xs focus:outline-none"
-                      />
-                    </div>
-                    {formData.customBudget && (
-                      <p className="text-xs font-mono mt-2 text-[var(--muted)]">
-                        AMOUNT: $
-                        {Number(formData.customBudget).toLocaleString("en-US", {
-                          maximumFractionDigits: 2,
-                        })}
-                      </p>
+                    {formData.budget === CUSTOM_BUDGET_OPTION && (
+                      <div className="mt-4">
+                        <label className="section-label block mb-2">
+                          ENTER CUSTOM BUDGET *
+                        </label>
+                        <div className="relative">
+                          <span className="absolute left-4 top-1/2 -translate-y-1/2 text-sm text-[var(--muted)]">
+                            $
+                          </span>
+                          <input
+                            type="number"
+                            min="0"
+                            max="999999999999"
+                            step="100"
+                            inputMode="decimal"
+                            placeholder="25000"
+                            value={formData.customBudget}
+                            onChange={(e) => {
+                              setFormData({
+                                ...formData,
+                                customBudget: e.target.value,
+                              });
+                              if (errors.customBudget) {
+                                setErrors((prev) => ({
+                                  ...prev,
+                                  customBudget: undefined,
+                                }));
+                              }
+                            }}
+                            className="motion-field w-full bg-[var(--surface)] border border-[var(--line)] focus:border-[var(--accent)] pl-8 pr-4 py-3 text-sm text-[var(--fg)] rounded-xs focus:outline-none"
+                          />
+                        </div>
+                        {errors.customBudget && (
+                          <p className="text-rose-400 text-xs font-mono mt-1">
+                            {errors.customBudget}
+                          </p>
+                        )}
+                        {formData.customBudget && !errors.customBudget && (
+                          <p className="text-xs font-mono mt-2 text-[var(--muted)]">
+                            AMOUNT: $
+                            {Number(formData.customBudget).toLocaleString("en-US", {
+                              maximumFractionDigits: 2,
+                            })}
+                          </p>
+                        )}
+                      </div>
                     )}
                   </div>
 
