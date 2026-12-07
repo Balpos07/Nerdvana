@@ -44,13 +44,16 @@ export interface ServiceDivision {
 export interface PackageItem {
   id: string;
   name: string;
-  category: "Branding" | "Website / Digital Presence" | "Marketing & Growth" | "Technology" | "Custom Solutions";
+  category: "All-in-One" | "Technology" | "Branding & Creative";
   shortDescription: string;
   idealFor: string;
   whatsIncluded: string[];
   startingPrice: string;
   optionalAddons: string[];
   featured?: boolean;
+  setupFee?: string;
+  minimumTerm?: string;
+  ctaText?: string;
 }
 
 export interface CuriousProblem {

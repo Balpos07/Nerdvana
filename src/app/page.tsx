@@ -5,8 +5,7 @@ import WhatNerdvanaDoes from "@/components/home/WhatNerdvanaDoes";
 import ServicesSection from "@/components/home/ServicesSection";
 // TODO: Re-enable when verified portfolio content is available.
 // import OurWorkSection from "@/components/home/OurWorkSection";
-// TODO: Re-enable when pricing has been approved.
-// import OurPackagesSection from "@/components/home/OurPackagesSection";
+import OurPackagesSection from "@/components/home/OurPackagesSection";
 import CuriousSection from "@/components/home/CuriousSection";
 import WhyNerdvanaSection from "@/components/home/WhyNerdvanaSection";
 import ProcessSection from "@/components/home/ProcessSection";
@@ -51,8 +50,8 @@ export default function HomePage() {
       {/* 4. Portfolio: commented until verified projects and assets are available.
           <OurWorkSection /> */}
 
-      {/* 5. Packages: commented until pricing and scopes are approved.
-          <OurPackagesSection /> */}
+      {/* 5. Packages: approved commercial offerings */}
+      <OurPackagesSection />
 
       {/* 6. Curious?: Problem-led diagnosis */}
       <CuriousSection />
