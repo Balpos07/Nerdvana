@@ -321,6 +321,7 @@ body {
   letter-spacing: 0.15em;
   color: var(--muted);
   font-family: monospace;
+  font-weight: 700;
 }
 
 .brand-lowercase {

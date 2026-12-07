@@ -39,7 +39,7 @@ export default function PrivacyPolicyPage() {
               1. Information We Collect
             </h2>
             <p>
-              When you submit a project brief or newsletter subscription through {siteSettings.parentBrand}, we collect the information you provide, such as your name, email, company, country, and project requirements. Project briefs are stored with our database provider, and an email notification containing the brief may be processed by our email provider. We also use a keyed, non-reversible hash of the request IP address to limit spam; we do not store the raw address with the brief. We never sell, rent, or trade your contact data.
+              When you submit a project brief or newsletter subscription through {siteSettings.parentBrand}, we collect the information you provide, such as your name, email, phone number, company, country, and project requirements. Project briefs are stored with our database provider, and an email notification containing the brief may be processed by our email provider. We also use a keyed, non-reversible hash of the request IP address to limit spam; we do not store the raw address with the brief. We never sell, rent, or trade your contact data.
             </p>
           </section>
 

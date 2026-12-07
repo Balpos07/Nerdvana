@@ -14,6 +14,7 @@ import confetti from "canvas-confetti";
 interface ContactFormData {
   name: string;
   email: string;
+  phone: string;
   company: string;
   country: string;
   services: string[];
@@ -57,6 +58,7 @@ export default function LetsTalkSection() {
   const [formData, setFormData] = useState<ContactFormData>({
     name: "",
     email: "",
+    phone: "",
     company: "",
     country: "",
     services: ["Nerdvana Technologies"],
@@ -95,6 +97,7 @@ export default function LetsTalkSection() {
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
       errs.email = "Please enter a valid email";
     }
+    if (!formData.phone.trim()) errs.phone = "Phone number is required";
     if (!formData.company.trim()) errs.company = "Company is required";
     if (!formData.country.trim()) errs.country = "Country is required";
     if (!formData.description.trim())
@@ -128,6 +131,7 @@ export default function LetsTalkSection() {
         body: JSON.stringify({
           name: formData.name,
           email: formData.email,
+          phone: formData.phone,
           company: formData.company,
           country: formData.country,
           services: formData.services,
@@ -171,6 +175,7 @@ export default function LetsTalkSection() {
     setFormData({
       name: "",
       email: "",
+      phone: "",
       company: "",
       country: "",
       services: ["Nerdvana Technologies"],
@@ -266,7 +271,7 @@ export default function LetsTalkSection() {
 
                 {/* Service Options Selector (Multi-Select Pills) */}
                 <div>
-                  <label className="section-label block mb-3 text-[var(--accent)]">
+                  <label className="section-label block mb-3 font-bold text-[var(--accent)]">
                     WHAT CAN WE HELP YOU WITH? (SELECT ALL THAT APPLY) *
                   </label>
                   <div className="flex flex-wrap gap-2">
@@ -296,20 +301,20 @@ export default function LetsTalkSection() {
                   )}
                 </div>
 
-                {/* Grid Inputs: Name, Email, Company, Country */}
+                {/* Grid Inputs: Name, Email, Company, Country, and Phone */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4">
                   <div>
-                    <label className="section-label block mb-2">
+                    <label className="section-label block mb-2 font-bold">
                       FULL NAME *
                     </label>
                     <input
                       type="text"
-                      placeholder="ALEX RIVERA"
+                      placeholder="Your name"
                       value={formData.name}
                       onChange={(e) =>
                         setFormData({ ...formData, name: e.target.value })
                       }
-                      className="motion-field w-full bg-[var(--surface)] border border-[var(--line)] focus:border-[var(--accent)] px-4 py-3 text-sm text-[var(--fg)] uppercase rounded-xs focus:outline-none"
+                      className="motion-field w-full bg-[var(--surface)] border border-[var(--line)] focus:border-[var(--accent)] px-4 py-3 text-sm font-bold text-[var(--fg)] placeholder:font-bold rounded-xs focus:outline-none"
                     />
                     {errors.name && (
                       <p className="text-rose-400 text-xs font-mono mt-1">
@@ -319,17 +324,17 @@ export default function LetsTalkSection() {
                   </div>
 
                   <div>
-                    <label className="section-label block mb-2">
+                    <label className="section-label block mb-2 font-bold">
                       WORK EMAIL *
                     </label>
                     <input
                       type="email"
-                      placeholder="ALEX@COMPANY.COM"
+                      placeholder="Your work email"
                       value={formData.email}
                       onChange={(e) =>
                         setFormData({ ...formData, email: e.target.value })
                       }
-                      className="motion-field w-full bg-[var(--surface)] border border-[var(--line)] focus:border-[var(--accent)] px-4 py-3 text-sm text-[var(--fg)] uppercase rounded-xs focus:outline-none"
+                      className="motion-field w-full bg-[var(--surface)] border border-[var(--line)] focus:border-[var(--accent)] px-4 py-3 text-sm font-bold text-[var(--fg)] placeholder:font-bold rounded-xs focus:outline-none"
                     />
                     {errors.email && (
                       <p className="text-rose-400 text-xs font-mono mt-1">
@@ -339,7 +344,7 @@ export default function LetsTalkSection() {
                   </div>
 
                   <div>
-                    <label className="section-label block mb-2">
+                    <label className="section-label block mb-2 font-bold">
                       COMPANY / ORGANIZATION *
                     </label>
                     <input
@@ -349,7 +354,7 @@ export default function LetsTalkSection() {
                       onChange={(e) =>
                         setFormData({ ...formData, company: e.target.value })
                       }
-                      className="motion-field w-full bg-[var(--surface)] border border-[var(--line)] focus:border-[var(--accent)] px-4 py-3 text-sm text-[var(--fg)] uppercase rounded-xs focus:outline-none"
+                      className="motion-field w-full bg-[var(--surface)] border border-[var(--line)] focus:border-[var(--accent)] px-4 py-3 text-sm font-bold text-[var(--fg)] placeholder:font-bold uppercase rounded-xs focus:outline-none"
                     />
                     {errors.company && (
                       <p className="text-rose-400 text-xs font-mono mt-1">
@@ -359,17 +364,17 @@ export default function LetsTalkSection() {
                   </div>
 
                   <div>
-                    <label className="section-label block mb-2">
+                    <label className="section-label block mb-2 font-bold">
                       COUNTRY *
                     </label>
                     <input
                       type="text"
-                      placeholder="UNITED STATES, UK, NIGERIA, ETC."
+                      placeholder="Your country"
                       value={formData.country}
                       onChange={(e) =>
                         setFormData({ ...formData, country: e.target.value })
                       }
-                      className="motion-field w-full bg-[var(--surface)] border border-[var(--line)] focus:border-[var(--accent)] px-4 py-3 text-sm text-[var(--fg)] uppercase rounded-xs focus:outline-none"
+                      className="motion-field w-full bg-[var(--surface)] border border-[var(--line)] focus:border-[var(--accent)] px-4 py-3 text-sm font-bold text-[var(--fg)] placeholder:font-bold rounded-xs focus:outline-none"
                     />
                     {errors.country && (
                       <p className="text-rose-400 text-xs font-mono mt-1">
@@ -377,11 +382,31 @@ export default function LetsTalkSection() {
                       </p>
                     )}
                   </div>
+
+                  <div>
+                    <label className="section-label block mb-2 font-bold">
+                      PHONE NUMBER *
+                    </label>
+                    <input
+                      type="tel"
+                      placeholder="+234"
+                      value={formData.phone}
+                      onChange={(e) =>
+                        setFormData({ ...formData, phone: e.target.value })
+                      }
+                      className="motion-field w-full bg-[var(--surface)] border border-[var(--line)] focus:border-[var(--accent)] px-4 py-3 text-sm font-bold text-[var(--fg)] placeholder:font-bold rounded-xs focus:outline-none"
+                    />
+                    {errors.phone && (
+                      <p className="text-rose-400 text-xs font-mono mt-1">
+                        {errors.phone}
+                      </p>
+                    )}
+                  </div>
                 </div>
 
                 {/* Project Description */}
                 <div>
-                  <label className="section-label block mb-2">
+                  <label className="section-label block mb-2 font-bold">
                     PROJECT DESCRIPTION & OBJECTIVES *
                   </label>
                   <textarea
@@ -391,7 +416,7 @@ export default function LetsTalkSection() {
                     onChange={(e) =>
                       setFormData({ ...formData, description: e.target.value })
                     }
-                    className="motion-field w-full bg-[var(--surface)] border border-[var(--line)] focus:border-[var(--accent)] px-4 py-3 text-sm text-[var(--fg)] rounded-xs focus:outline-none resize-none"
+                    className="motion-field w-full bg-[var(--surface)] border border-[var(--line)] focus:border-[var(--accent)] px-4 py-3 text-sm font-bold text-[var(--fg)] placeholder:font-bold rounded-xs focus:outline-none resize-none"
                   />
                   {errors.description && (
                     <p className="text-rose-400 text-xs font-mono mt-1">
@@ -418,7 +443,7 @@ export default function LetsTalkSection() {
                               : "",
                         })
                       }
-                      className="motion-field w-full bg-[var(--surface)] border border-[var(--line)] focus:border-[var(--accent)] px-4 py-3 text-sm text-[var(--fg)] rounded-xs focus:outline-none cursor-pointer"
+                      className="motion-field w-full bg-[var(--surface)] border border-[var(--line)] focus:border-[var(--accent)] px-4 py-3 text-sm font-bold text-[var(--fg)] rounded-xs focus:outline-none cursor-pointer"
                     >
                       {budgetOptions.map((opt) => (
                         <option
@@ -459,7 +484,7 @@ export default function LetsTalkSection() {
                                 }));
                               }
                             }}
-                            className="motion-field w-full bg-[var(--surface)] border border-[var(--line)] focus:border-[var(--accent)] pl-8 pr-4 py-3 text-sm text-[var(--fg)] rounded-xs focus:outline-none"
+                            className="motion-field w-full bg-[var(--surface)] border border-[var(--line)] focus:border-[var(--accent)] pl-8 pr-4 py-3 text-sm font-bold text-[var(--fg)] placeholder:font-bold rounded-xs focus:outline-none"
                           />
                         </div>
                         {errors.customBudget && (
@@ -488,7 +513,7 @@ export default function LetsTalkSection() {
                       onChange={(e) =>
                         setFormData({ ...formData, timeline: e.target.value })
                       }
-                      className="motion-field w-full bg-[var(--surface)] border border-[var(--line)] focus:border-[var(--accent)] px-4 py-3 text-sm text-[var(--fg)] rounded-xs focus:outline-none cursor-pointer"
+                      className="motion-field w-full bg-[var(--surface)] border border-[var(--line)] focus:border-[var(--accent)] px-4 py-3 text-sm font-bold text-[var(--fg)] rounded-xs focus:outline-none cursor-pointer"
                     >
                       {timelineOptions.map((opt) => (
                         <option

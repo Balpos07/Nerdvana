@@ -29,6 +29,7 @@ const TIMEFRAME_OPTIONS = [
 type ContactSubmission = {
   name: string;
   email: string;
+  phone: string;
   company: string;
   country: string;
   services: string[];
@@ -63,6 +64,7 @@ function parseSubmission(body: unknown): ContactSubmission | null {
 
   const name = readText(body.name, 120);
   const email = readText(body.email, 254)?.toLowerCase() ?? null;
+  const phone = readText(body.phone, 40);
   const company = readText(body.company, 160);
   const country = readText(body.country, 100);
   const description = readText(body.description, 5_000);
@@ -73,6 +75,7 @@ function parseSubmission(body: unknown): ContactSubmission | null {
     !name ||
     !email ||
     !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
+    !phone ||
     !company ||
     !country ||
     !description ||
@@ -93,6 +96,7 @@ function parseSubmission(body: unknown): ContactSubmission | null {
   return {
     name,
     email,
+    phone,
     company,
     country,
     services: body.services,
@@ -149,6 +153,7 @@ async function sendNotification(
         `Submission ID: ${submissionId}`,
         `Name: ${submission.name}`,
         `Email: ${submission.email}`,
+        `Phone: ${submission.phone}`,
         `Company: ${submission.company}`,
         `Country: ${submission.country}`,
         `Services: ${submission.services.join(", ")}`,
@@ -281,6 +286,7 @@ export async function POST(req: NextRequest) {
           id,
           name: submission.name,
           email: submission.email,
+          phone: submission.phone,
           company: submission.company,
           country: submission.country,
           services: submission.services,
