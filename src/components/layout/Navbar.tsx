@@ -61,7 +61,7 @@ export default function Navbar() {
             ? "bg-[#F5F5F2] border-b border-black/10 py-3.5 text-[#0A0A0A]"
             : scrolled
               ? "bg-[#F5F5F2]/95 backdrop-blur-md border-b border-black/10 py-3.5 text-[#0A0A0A]"
-              : "bg-transparent py-5"
+              : "bg-[#F5F5F2] border-b border-black/10 py-3.5 text-[#0A0A0A] md:bg-transparent md:border-b-0 md:py-5"
         }`}
       >
         <div
@@ -83,7 +83,7 @@ export default function Navbar() {
               aria-hidden="true"
               className="h-11 w-11 rounded-sm object-contain md:h-12 md:w-auto"
             />
-            <span className="text-[clamp(1.2rem,5.5vw,1.5rem)] font-black tracking-[-0.06em] text-[#0A0A0A] md:hidden">
+            <span className="inline-block text-[clamp(1.2rem,5.5vw,1.5rem)] font-black tracking-[-0.06em] text-[#0A0A0A] md:hidden">
               nerdvana
             </span>
           </Link>

@@ -1,7 +1,8 @@
-import { createHmac, randomUUID } from "node:crypto";
-import { NextRequest, NextResponse } from "next/server";
+import { randomUUID } from "node:crypto";
+import { NextResponse } from "next/server";
 
 const MAX_BODY_BYTES = 16_384;
+const FORMSPREE_ENDPOINT = "https://formspree.io/f/xgayypen";
 const SERVICE_OPTIONS = [
   "Nerdvana Technologies",
   "Figures by Nerdvana",
@@ -106,70 +107,28 @@ function parseSubmission(body: unknown): ContactSubmission | null {
   };
 }
 
-function serviceHeaders(serviceKey: string) {
-  return {
-    apikey: serviceKey,
-    Authorization: `Bearer ${serviceKey}`,
-    "Content-Type": "application/json",
-  };
-}
-
-function getClientAddress(req: NextRequest): string {
-  const forwardedFor = req.headers.get("x-forwarded-for");
-  return (
-    req.headers.get("x-real-ip")?.trim() ||
-    forwardedFor?.split(",")[0]?.trim() ||
-    "unknown"
-  );
-}
-
-async function sendNotification(
+async function submitToFormspree(
   submission: ContactSubmission,
   submissionId: string,
 ): Promise<boolean> {
-  const apiKey = process.env.RESEND_API_KEY;
-  const from = process.env.RESEND_FROM_EMAIL;
-  const to = process.env.CONTACT_NOTIFICATION_EMAIL;
-
-  if (!apiKey || !from || !to) {
-    console.warn(
-      "Contact notification not sent: configure RESEND_API_KEY, RESEND_FROM_EMAIL, and CONTACT_NOTIFICATION_EMAIL.",
-    );
-    return false;
-  }
-
-  const response = await fetch("https://api.resend.com/emails", {
+  const response = await fetch(FORMSPREE_ENDPOINT, {
     method: "POST",
     headers: {
-      Authorization: `Bearer ${apiKey}`,
+      Accept: "application/json",
       "Content-Type": "application/json",
     },
     body: JSON.stringify({
-      from,
-      to: [to],
-      reply_to: submission.email,
-      subject: `New project inquiry from ${submission.name}`,
-      text: [
-        `Submission ID: ${submissionId}`,
-        `Name: ${submission.name}`,
-        `Email: ${submission.email}`,
-        `Phone: ${submission.phone}`,
-        `Company: ${submission.company}`,
-        `Country: ${submission.country}`,
-        `Services: ${submission.services.join(", ")}`,
-        `Budget: ${submission.budget}`,
-        `Timeframe: ${submission.timeframe}`,
-        "",
-        "Project description:",
-        submission.description,
-      ].join("\n"),
+      _subject: `New project inquiry from ${submission.name}`,
+      submission_id: submissionId,
+      ...submission,
+      services: submission.services.join(", "),
     }),
     signal: AbortSignal.timeout(10_000),
   });
 
   if (!response.ok) {
     console.error(
-      `Contact notification failed for submission ${submissionId} (Resend status ${response.status}).`,
+      `Formspree submission failed for submission ${submissionId} (status ${response.status}).`,
     );
     return false;
   }
@@ -177,7 +136,7 @@ async function sendNotification(
   return true;
 }
 
-export async function POST(req: NextRequest) {
+export async function POST(req: Request) {
   if (req.headers.get("content-type")?.split(";")[0] !== "application/json") {
     return NextResponse.json(
       { error: "Please submit the form as JSON." },
@@ -229,107 +188,33 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  const supabaseUrl = process.env.SUPABASE_URL;
-  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!supabaseUrl || !serviceKey) {
-    console.error("Contact API is missing its Supabase server configuration.");
-    return NextResponse.json(
-      { error: "The form is temporarily unavailable. Please try again later." },
-      { status: 503 },
-    );
-  }
-
+  const submissionId = randomUUID();
+  let formspreeSubmitted: boolean;
   try {
-    const baseUrl = supabaseUrl.replace(/\/+$/, "");
-    const ipHash = createHmac("sha256", serviceKey)
-      .update(getClientAddress(req))
-      .digest("hex");
-    const rateLimitResponse = await fetch(
-      `${baseUrl}/rest/v1/rpc/consume_contact_rate_limit`,
-      {
-        method: "POST",
-        headers: serviceHeaders(serviceKey),
-        body: JSON.stringify({
-          p_ip_hash: ipHash,
-          p_limit: 5,
-          p_window_seconds: 3600,
-        }),
-        signal: AbortSignal.timeout(10_000),
-      },
+    formspreeSubmitted = await submitToFormspree(
+      submission,
+      submissionId,
     );
-
-    if (!rateLimitResponse.ok) {
-      console.error(
-        `Contact rate limit check failed (Supabase status ${rateLimitResponse.status}).`,
-      );
-      return NextResponse.json(
-        { error: "The form is temporarily unavailable. Please try again later." },
-        { status: 503 },
-      );
-    }
-
-    const allowed: unknown = await rateLimitResponse.json();
-    if (allowed !== true) {
-      return NextResponse.json(
-        { error: "Too many submissions. Please try again later." },
-        { status: 429 },
-      );
-    }
-
-    const id = randomUUID();
-    const insertResponse = await fetch(
-      `${baseUrl}/rest/v1/contact_submissions`,
-      {
-        method: "POST",
-        headers: serviceHeaders(serviceKey),
-        body: JSON.stringify({
-          id,
-          name: submission.name,
-          email: submission.email,
-          phone: submission.phone,
-          company: submission.company,
-          country: submission.country,
-          services: submission.services,
-          description: submission.description,
-          budget: submission.budget,
-          timeframe: submission.timeframe,
-        }),
-        signal: AbortSignal.timeout(10_000),
-      },
-    );
-
-    if (!insertResponse.ok) {
-      console.error(
-        `Contact submission could not be saved (Supabase status ${insertResponse.status}).`,
-      );
-      return NextResponse.json(
-        { error: "We could not save your brief. Please try again later." },
-        { status: 503 },
-      );
-    }
-
-    const notificationSent = await sendNotification(submission, id).catch(
-      (error: unknown) => {
-        console.error(
-          `Contact notification failed for submission ${id}:`,
-          error,
-        );
-        return false;
-      },
-    );
-
-    return NextResponse.json({
-      success: true,
-      message: notificationSent
-        ? "Thank you. Our team has received your brief and will reply within 24 hours."
-        : "Your brief was saved, but we could not notify our team by email. For urgent inquiries, email hello@nerdvana.global.",
-      notificationSent,
-    });
   } catch (error) {
-    console.error("Contact API error:", error);
+    console.error(
+      `Contact submission failed for submission ${submissionId}:`,
+      error,
+    );
     return NextResponse.json(
-      { error: "The form is temporarily unavailable. Please try again later." },
-      { status: 503 },
+      { error: "We could not send your brief. Please try again later." },
+      { status: 502 },
     );
   }
+
+  if (!formspreeSubmitted) {
+    return NextResponse.json(
+      { error: "We could not send your brief. Please try again later." },
+      { status: 502 },
+    );
+  }
+
+  return NextResponse.json({
+    success: true,
+    message: "Thank you. Your brief has been sent.",
+  });
 }
