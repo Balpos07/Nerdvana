@@ -107,15 +107,33 @@ function parseSubmission(body: unknown): ContactSubmission | null {
   };
 }
 
+function getFormReferer(req: Request): string {
+  const requestUrl = new URL(req.url);
+  const referer = req.headers.get("referer");
+
+  if (referer) {
+    try {
+      const refererUrl = new URL(referer);
+      if (refererUrl.origin === requestUrl.origin) return referer;
+    } catch {
+      return `${requestUrl.origin}/`;
+    }
+  }
+
+  return `${requestUrl.origin}/`;
+}
+
 async function submitToFormspree(
   submission: ContactSubmission,
   submissionId: string,
+  referer: string,
 ): Promise<boolean> {
   const response = await fetch(FORMSPREE_ENDPOINT, {
     method: "POST",
     headers: {
       Accept: "application/json",
       "Content-Type": "application/json",
+      Referer: referer,
     },
     body: JSON.stringify({
       _subject: `New project inquiry from ${submission.name}`,
@@ -194,6 +212,7 @@ export async function POST(req: Request) {
     formspreeSubmitted = await submitToFormspree(
       submission,
       submissionId,
+      getFormReferer(req),
     );
   } catch (error) {
     console.error(
