@@ -39,7 +39,6 @@ export default async function WorkPage() {
               </div>
               <div className="work-card-art" aria-hidden="true">
                 <div className="work-card-orbit" />
-                <div className="work-card-mark">{project.title.slice(0, 2)}</div>
               </div>
               <div className="work-card-meta">
                 <p>{project.industry}</p>

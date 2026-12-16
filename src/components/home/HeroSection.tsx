@@ -43,7 +43,7 @@ export default function HeroSection() {
         <div className="grid grid-cols-12 gap-x-6 pt-5 md:pt-7 items-center">
           <div className="col-span-12 md:col-span-5 lg:col-span-4">
             <p className="max-w-md text-base md:text-lg leading-7 text-[var(--muted)]">
-              {siteSettings.coreBrandStatement}
+              {siteSettings.coreBrandStatement} 
             </p>
             <div className="mt-5 md:mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
               <Link

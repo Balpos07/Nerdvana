@@ -70,11 +70,9 @@ export default function WorkGallery({ initialProjects }: WorkGalleryProps) {
                     sizes="(max-width: 768px) 100vw, 50vw"
                     className="object-cover filter grayscale-[30%] group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700 brightness-95 group-hover:brightness-105"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity" />
-
                   {/* Corner Badge */}
                   <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity">
-                    <div className="w-10 h-10 rounded-full bg-[var(--accent)] text-white flex items-center justify-center shadow-lg">
+                    <div className="w-10 h-10 rounded-full bg-[var(--accent)] text-[var(--accent-fg)] flex items-center justify-center shadow-lg">
                       <ArrowUpRight className="w-5 h-5" />
                     </div>
                   </div>

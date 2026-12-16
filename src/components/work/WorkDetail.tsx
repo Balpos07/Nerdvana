@@ -3,11 +3,9 @@
 import { FormEvent, useEffect, useState } from "react";
 import Link from "next/link";
 import {
-  ArrowLeft,
   ArrowRight,
   Mail,
   MapPin,
-  Menu,
   Phone,
   X,
 } from "lucide-react";
@@ -61,20 +59,7 @@ export default function WorkDetail({ project, nextProject }: WorkDetailProps) {
   return (
     <div className="work-detail">
       <section className="work-detail-hero">
-        <div className="work-detail-nav">
-          <Link href="/work" className="work-detail-round" aria-label="Back to work">
-            <ArrowLeft size={21} />
-          </Link>
-          <div className="work-detail-profile">
-            <strong>{project.title}</strong>
-            <span>Work / Product</span>
-          </div>
-          <button className="work-detail-round" type="button" aria-label="More options">
-            <Menu size={21} />
-          </button>
-        </div>
-
-        <div className="work-detail-content">
+        <div className="work-detail-container work-detail-content">
           <p className="work-detail-kicker">WORK // {project.industry}</p>
           <h1>{project.title}</h1>
           <p className="work-detail-summary">{project.summary}</p>
@@ -90,72 +75,83 @@ export default function WorkDetail({ project, nextProject }: WorkDetailProps) {
       </section>
 
       <section className="work-detail-talk" id="product-details">
-        <p className="work-detail-kicker">LET&apos;S TALK</p>
-        <h2>See how {project.title} works for your team.</h2>
-        <p>
-          Discover the product, the workflow, and the next right step for your
-          organization.
-        </p>
+        <div className="work-detail-container work-detail-talk-inner">
+          <p className="work-detail-kicker">LET&apos;S TALK</p>
+          <h2>See how {project.title} works for your team.</h2>
+          <p>
+            Discover the product, the workflow, and the next right step for your
+            organization.
+          </p>
+        </div>
       </section>
 
       <section className="work-detail-info">
-        <div className="work-detail-contact">
-          <a href="mailto:hello@nerdvana.global">
-            <Mail size={15} />
-            <span>
-              <small>Email</small>
-              hello@nerdvana.global
-            </span>
-          </a>
-          <a href="tel:+23418809214">
-            <Phone size={15} />
-            <span>
-              <small>Phone</small>
-              +234 817 605 8087
-            </span>
-          </a>
-          <div>
-            <MapPin size={15} />
-            <span>
-              <small>Office</small>
-              Lagos, Nigeria
-            </span>
-          </div>
-          <div className="work-detail-steps">
-            <strong>What happens next?</strong>
-            <ol>
-              <li>We review your message and match you with the right specialist.</li>
-              <li>We align on goals, users, and a practical product direction.</li>
-              <li>We schedule a tailored product demo or live walkthrough.</li>
-            </ol>
-          </div>
-        </div>
-
-        <div className="work-detail-overview">
-          <p className="work-detail-kicker">THE OPPORTUNITY</p>
-          <h3>{project.challenge}</h3>
-          <p>{project.approach}</p>
-          <p>{project.results}</p>
-
-          {project.services.length > 0 && (
-            <div className="work-detail-services">
-              {project.services.map((service) => (
-                <span key={service}>{service}</span>
-              ))}
+        <div className="work-detail-container work-detail-info-inner">
+          <div className="work-detail-contact">
+            <a href="mailto:hello@nerdvana.global">
+              <Mail size={15} />
+              <span>
+                <small>Email</small>
+                hello@nerdvana.global
+              </span>
+            </a>
+            <a href="tel:+23418809214">
+              <Phone size={15} />
+              <span>
+                <small>Phone</small>
+                +234 817 605 8087
+              </span>
+            </a>
+            <div>
+              <MapPin size={15} />
+              <span>
+                <small>Office</small>
+                Lagos, Nigeria
+              </span>
             </div>
-          )}
+            <div className="work-detail-steps">
+              <strong>What happens next?</strong>
+              <ol>
+                <li>We review your message and match you with the right specialist.</li>
+                <li>We align on goals, users, and a practical product direction.</li>
+                <li>We schedule a tailored product demo or live walkthrough.</li>
+              </ol>
+            </div>
+          </div>
+
+          <div className="work-detail-overview">
+            <p className="work-detail-kicker">THE OPPORTUNITY</p>
+            <h3>{project.challenge}</h3>
+            <p>{project.approach}</p>
+            <p>{project.results}</p>
+
+            {project.services.length > 0 && (
+              <div className="work-detail-services">
+                {project.services.map((service) => (
+                  <span key={service}>{service}</span>
+                ))}
+              </div>
+            )}
+          </div>
         </div>
       </section>
 
-      <section className="work-detail-next">
-        <div>
-          <p className="work-detail-kicker">NEXT WORK</p>
-          <h2>{nextProject.title}</h2>
+      <Link
+        href={`/work/${nextProject.slug}`}
+        className="work-detail-next"
+        aria-label={`View next project: ${nextProject.title}`}
+      >
+        <div className="work-detail-container work-detail-next-inner">
+          <div className="work-detail-next-copy">
+            <p className="work-detail-kicker">NEXT WORK</p>
+            <h2>{nextProject.title}</h2>
+          </div>
+          <span className="work-detail-next-cta">
+            <span>View project</span>
+            <ArrowRight size={16} />
+          </span>
         </div>
-        <Link href={`/work/${nextProject.slug}`}>
-          View project <ArrowRight size={16} />
-        </Link>
-      </section>
+      </Link>
 
       {demoOpen && (
         <div className="work-demo-backdrop" role="presentation">
