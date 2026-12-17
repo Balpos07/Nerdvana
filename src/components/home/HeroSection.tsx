@@ -4,7 +4,14 @@ import React, { useRef } from "react";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 
-import { ArrowUpRight, CodeXml, Compass, Palette } from "lucide-react";
+import {
+  ArrowUpRight,
+  BrainCircuit,
+  CodeXml,
+  Compass,
+  Palette,
+  TrendingUp,
+} from "lucide-react";
 import { siteSettings } from "@/lib/cms/data";
 
 export default function HeroSection() {
@@ -99,28 +106,41 @@ export default function HeroSection() {
               </svg>
 
               {[
-                { label: "STRATEGY", icon: Compass, position: "left-1/2 top-[-34px]", color: "bg-[#B8FF00]" },
-                { label: "ENGINEERING", icon: CodeXml, position: "right-[-30px] top-[118px]", color: "bg-black text-white" },
-                { label: "DESIGN", icon: Palette, position: "left-[8px] bottom-[16px]", color: "bg-white" },
-              ].map((avatar) => (
-                <motion.div
-                  key={avatar.label}
-                  className={`absolute ${avatar.position} flex ${
-                    avatar.label !== "ENGINEERING" ? "-translate-x-1/2 " : ""
-                  }flex-col items-center`}
-                  animate={reduceMotion ? undefined : { rotate: -360 }}
-                  transition={{ duration: 28, repeat: Infinity, ease: "linear" }}
-                >
+                { label: "STRATEGY", icon: Compass, angle: -90, color: "bg-[#B8FF00]" },
+                { label: "DESIGN", icon: Palette, angle: -18, color: "bg-white" },
+                { label: "CLOUD & AI", icon: BrainCircuit, angle: 54, color: "bg-white" },
+                { label: "GROWTH", icon: TrendingUp, angle: 126, color: "bg-[#B8FF00]" },
+                { label: "ENGINEERING", icon: CodeXml, angle: 198, color: "bg-black text-white" },
+              ].map((avatar) => {
+                const angle = (avatar.angle * Math.PI) / 180;
+                const position = {
+                  left: `${50 + Math.cos(angle) * 49.7}%`,
+                  top: `${50 + Math.sin(angle) * 49.7}%`,
+                };
+
+                return (
                   <div
-                    className={`grid h-[72px] w-[72px] place-items-center rounded-full border border-black/20 ${avatar.color} text-sm font-black shadow-[0_12px_30px_rgba(10,10,10,.12)]`}
+                    key={avatar.label}
+                    className="absolute -translate-x-1/2 -translate-y-1/2"
+                    style={position}
                   >
-                    <avatar.icon className="h-7 w-7" strokeWidth={1.8} aria-hidden="true" />
+                    <motion.div
+                      className="flex flex-col items-center"
+                      animate={reduceMotion ? undefined : { rotate: -360 }}
+                      transition={{ duration: 28, repeat: Infinity, ease: "linear" }}
+                    >
+                      <div
+                        className={`grid h-[72px] w-[72px] place-items-center rounded-full border border-black/20 ${avatar.color} text-sm font-black shadow-[0_12px_30px_rgba(10,10,10,.12)]`}
+                      >
+                        <avatar.icon className="h-7 w-7" strokeWidth={1.8} aria-hidden="true" />
+                      </div>
+                      <div className="-mt-1 rounded-full border border-black/10 bg-[var(--bg)] px-2 py-1 font-mono text-[6px] font-bold tracking-[0.12em] text-black/55">
+                        {avatar.label}
+                      </div>
+                    </motion.div>
                   </div>
-                  <div className="-mt-1 rounded-full border border-black/10 bg-[var(--bg)] px-2 py-1 font-mono text-[6px] font-bold tracking-[0.12em] text-black/55">
-                    {avatar.label}
-                  </div>
-                </motion.div>
-              ))}
+                );
+              })}
             </motion.div>
 
             <motion.div
