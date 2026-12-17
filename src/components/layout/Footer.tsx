@@ -59,6 +59,9 @@ export default function Footer() {
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-black uppercase tracking-tight text-[var(--fg)] max-w-2xl">
                 {siteSettings.heroHeadline}
               </h2>
+              <p className="mt-4 max-w-xl text-sm md:text-base leading-relaxed text-[var(--muted)]">
+                Tell us the problem. We will give you a clear answer on which solution, or which service, will fix it.
+              </p>
             </div>
 
             <div className="flex items-center gap-4">
