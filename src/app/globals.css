@@ -70,13 +70,6 @@
   transition: transform 350ms cubic-bezier(0.16, 1, 0.3, 1), border-color 250ms ease;
 }
 
-.work-card:nth-child(13n + 4),
-.work-card:nth-child(13n + 5),
-.work-card:nth-child(13n + 9),
-.work-card:nth-child(13n + 10) {
-  grid-column: span 6;
-}
-
 .work-card:hover {
   transform: translateY(-5px);
   border-color: var(--accent-text);
